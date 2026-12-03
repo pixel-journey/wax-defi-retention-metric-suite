@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { returned } from "./retain";
+import { isFullRetention, returned } from "./retain";
 
 describe("retention count", () => {
   it("is 7 of 10", () => {
@@ -10,6 +10,7 @@ describe("retention count", () => {
       { name: "namej", last: 99 },
     ];
     expect(returned(rows, 100)).toEqual({ ok: true, returned: 7, total: 10, bps: 7000 });
+    expect(isFullRetention(rows, 100)).toEqual({ ok: true, full: false });
   });
 
   it("counts a last time equal to the cutoff, and floors one of three", () => {
@@ -23,5 +24,14 @@ describe("retention count", () => {
         100,
       ),
     ).toEqual({ ok: true, returned: 1, total: 3, bps: 3333 });
+    expect(
+      isFullRetention(
+        [
+          { name: "alice", last: 100 },
+          { name: "bob", last: 100 },
+        ],
+        100,
+      ),
+    ).toEqual({ ok: true, full: true });
   });
 });
