@@ -19,3 +19,13 @@ export function returned(rows: readonly { name: string; last: number }[], since:
   }
   return { ok: true, returned: back, total: rows.length, bps: Math.floor((back * 10_000) / rows.length) };
 }
+
+/** True when every account in the cohort returned at or after the cutoff. */
+export function isFullRetention(
+  rows: readonly { name: string; last: number }[],
+  since: number
+): { ok: false; reason: string } | { ok: true; full: boolean } {
+  const row = returned(rows, since);
+  if (!row.ok) return row;
+  return { ok: true, full: row.returned === row.total };
+}
