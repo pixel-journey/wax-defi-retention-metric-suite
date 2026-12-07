@@ -9,6 +9,6 @@ describe("isZeroRetention", () => {
     ];
     expect(returned(rows, 100)).toEqual({ ok: true, returned: 0, total: 2, bps: 0 });
     expect(isZeroRetention(rows, 100)).toEqual({ ok: true, zero: true });
-    expect(is(isFullRetention(rows, 100)).toEqual({ ok: true, full: false });
+    expect(isFullRetention(rows, 100)).toEqual({ ok: true, full: false });
   });
 });
