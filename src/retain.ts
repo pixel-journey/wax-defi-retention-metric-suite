@@ -39,3 +39,13 @@ export function isZeroRetention(
   if (!row.ok) return row;
   return { ok: true, zero: row.returned === 0 };
 }
+
+/** True when some but not all accounts returned at or after the cutoff. */
+export function isPartialRetention(
+  rows: readonly { name: string; last: number }[],
+  since: number
+): { ok: false; reason: string } | { ok: true; partial: boolean } {
+  const row = returned(rows, since);
+  if (!row.ok) return row;
+  return { ok: true, partial: row.returned > 0 && row.returned < row.total };
+}
