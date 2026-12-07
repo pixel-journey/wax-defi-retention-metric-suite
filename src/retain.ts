@@ -29,3 +29,13 @@ export function isFullRetention(
   if (!row.ok) return row;
   return { ok: true, full: row.returned === row.total };
 }
+
+/** True when no account in the cohort returned at or after the cutoff. */
+export function isZeroRetention(
+  rows: readonly { name: string; last: number }[],
+  since: number
+): { ok: false; reason: string } | { ok: true; zero: boolean } {
+  const row = returned(rows, since);
+  if (!row.ok) return row;
+  return { ok: true, zero: row.returned === 0 };
+}
