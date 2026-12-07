@@ -49,3 +49,13 @@ export function isPartialRetention(
   if (!row.ok) return row;
   return { ok: true, partial: row.returned > 0 && row.returned < row.total };
 }
+
+/** True when at least half the cohort returned (bps >= 5000). */
+export function isMajorityRetention(
+  rows: readonly { name: string; last: number }[],
+  since: number
+): { ok: false; reason: string } | { ok: true; majority: boolean } {
+  const row = returned(rows, since);
+  if (!row.ok) return row;
+  return { ok: true, majority: row.bps >= 5000 };
+}
