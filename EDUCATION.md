@@ -57,6 +57,10 @@ A batch of 21 accounts is refused even if every timestamp is valid. That cap is 
 
 ---
 
+## Half is both
+
+1 of 2 is `5000` bps: majority and partial. 1 of 3 is `3333`: partial, not a majority. 2 of 2 is a majority and not partial. [HALF-IS-BOTH.md](HALF-IS-BOTH.md).
+
 ## Masterclass
 
 ### Common mistakes

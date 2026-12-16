@@ -18,6 +18,8 @@
 
 `npm test` runs the rules. `npm run dev` opens the page.
 
+1 of 2 is a majority and a partial return. 1 of 3 is only partial. [HALF-IS-BOTH.md](HALF-IS-BOTH.md).
+
 ## Where the neighboring idea lives
 
 Fee-after-collect labels live in `wax-lp-fee-lifecycle-auditor`. Turnover labels live in `wax-defi-protocol-health-dashboard`. The July product description is in `docs/PRIOR-SCOPE.md` and is not what this tree does.
