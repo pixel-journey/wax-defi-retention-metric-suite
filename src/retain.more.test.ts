@@ -7,7 +7,7 @@ describe("half is both a majority and a partial return", () => {
       { name: "alice", last: 100 },
       { name: "bob", last: 50 },
     ];
-    expect(returned(half, 75).bps).toBe(5000);
+    expect(returned(half, 75)).toEqual({ ok: true, returned: 1, total: 2, bps: 5000 });
     expect(isMajorityRetention(half, 75)).toEqual({ ok: true, majority: true });
     expect(isPartialRetention(half, 75)).toEqual({ ok: true, partial: true });
     expect(isFullRetention(half, 75)).toEqual({ ok: true, full: false });
